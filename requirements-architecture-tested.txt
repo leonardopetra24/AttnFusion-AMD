@@ -1,0 +1,4 @@
+# Actual local CPU architecture smoke test environment (not historical GPU training).
+-r requirements-tested.txt
+Pillow==12.3.0
+# Install torch==2.10.0+cpu and torchvision==0.25.0+cpu from the PyTorch CPU wheel index separately.

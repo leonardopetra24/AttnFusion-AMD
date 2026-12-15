@@ -1,0 +1,5 @@
+true_class,AMD,Cataract,DR,Normal
+AMD,72,0,1,1
+Cataract,0,75,0,0
+DR,1,0,69,5
+Normal,2,0,1,72

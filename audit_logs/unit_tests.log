@@ -1,0 +1,24 @@
+C3 UNIT TEST LOG — synthetic filesystem/checkpoint/metadata and temporary prediction fixtures only; any fixture accuracy printed below is NOT a research result.
+
+test_derived_manifests (test_c3.TestC3.test_derived_manifests) ... ok
+test_isolation (test_c3.TestC3.test_isolation) ... ok
+test_secondary_source (test_c3.TestC3.test_secondary_source) ... ok
+test_stage_and_tamper (test_c3.TestC3.test_stage_and_tamper) ... ok
+test_train_only_and_missing_source (test_c3.TestC3.test_train_only_and_missing_source) ... ok
+test_epoch_consistency (test_checkpoint_audit.TestCheckpointAudit.test_epoch_consistency) ... ok
+test_exact_mapping (test_secondary_mapping.TestSecondaryMapping.test_exact_mapping) ... ok
+test_pairing_not_conditioned_on_historical_accuracy (test_secondary_mapping.TestSecondaryMapping.test_pairing_not_conditioned_on_historical_accuracy) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 10.485s
+
+OK
+PASS: staged 1994 files in /tmp/tmp4tgtly61/staged; no resplit, no pixel processing.
+PASS: staged 1695 files in /tmp/tmp5_34oeb2/stage; no resplit, no pixel processing.
+PASS: appended 299 test files; original training/validation staging unchanged.
+Attached original sample IDs by class-aware manifest key: split_relative_path
+[TEST UNLOCKED] 299 images; classes: {'Cataract': 75, 'DR': 75, 'Normal': 75, 'AMD': 74}
+New primary prediction CSV fields: ['sample_id', 'split_relative_path', 'true_class_index', 'true_class', 'predicted_class_index', 'predicted_class', 'model', 'seed', 'prob_AMD', 'prob_Cataract', 'prob_DR', 'prob_Normal']
+[PAIRED MATCH VERIFIED] Primary column: sample_id / secondary: sample_id
+New primary replay accuracy: 0.9732441471571907
+Paired single-seed exploratory statistics (positive delta favors AttnFusion):

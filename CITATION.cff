@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the associated AttnFusion-AMD manuscript and this evaluation-code repository when used. Publication details will be added after journal acceptance."
+type: software
+title: "AttnFusion-AMD: Locked notebooks and held-out evaluation reproduction (author-review draft)"
+authors:
+  - family-names: Hartati
+    given-names: Sri
+  - family-names: Refialy
+    given-names: Leonardo Petra
+  - family-names: Sakakibara
+    given-names: Yasubumi
+  - family-names: Prabuwono
+    given-names: Anton
+  - family-names: Karim
+    given-names: Abdul
+  - name: Afiahayati
+  - name: Supanji Supanji
+  - family-names: Tyas
+    given-names: Dyah Aruming

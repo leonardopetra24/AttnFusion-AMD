@@ -1,0 +1,11 @@
+{
+  "status": "FINAL_TEST_COMPLETE",
+  "completed_at_utc": "2026-11-10T02:45:09.942603+00:00",
+  "experiment_digest": "428dc3f6162ecd575d4ddd3419da6de3fe2b4acc48c314e9d884f3c9bc72ba01",
+  "manifest_sha256": "ef3bca3c4493bf02562c24addfa06a8888e193370edbdfa3eabb6e5b08600659",
+  "test_size": 299,
+  "models_evaluated": 15,
+  "results_folder": "/content/drive/MyDrive/AMD23_SCENARIO_B_TRAINING_ID11215/FINAL_HELD_OUT_TEST",
+  "interpretation": "internal held-out image-level test; test not used for checkpoint choice; not external clinical validation",
+  "caveat": "original full dataset was previously used during architectural development; patient overlap not audited"
+}

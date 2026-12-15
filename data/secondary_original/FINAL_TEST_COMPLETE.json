@@ -1,0 +1,20 @@
+{
+  "status": "FINAL_TEST_COMPLETE",
+  "timestamp_utc": "2026-11-10T13:28:17.744560+00:00",
+  "n_models": 6,
+  "n_images": 299,
+  "n_predictions": 1794,
+  "seed": 42,
+  "lock_sha256": "af3710a9490c95273df13f3f8b3237b69d4e156122a22ccbe8b94b48f6c83dc3",
+  "original_primary_experiment_digest": "428dc3f6162ecd575d4ddd3419da6de3fe2b4acc48c314e9d884f3c9bc72ba01",
+  "study_type": "post_hoc_exploratory_internal_held_out_image_level",
+  "individual_model_best_sha256": {
+    "resnet50": "2391fcd8bad076ccdd9ba430aea00d367d7621e67d57a0d9bc448b477a75ac41",
+    "vgg16": "a867b1aaf453245a7036424debb353f309861812319f8eb49163696c3470c5e6",
+    "vit_b16": "5d4a33a003aca738ac834ea93afcd1d15d8a83684b736a6bb3ba60b1ff469d0f",
+    "efficientnet_b6": "0c8c43e8ffbfb13980524a504b403f9d3bfa068cfc2ab9648b1916fb3ac48037",
+    "efficientnet_b7": "0420ace22b933e5bed5f732f5bf82b9e68d81a74c24e3dc57585d3a5cbdca6a6",
+    "matched_cnn_lstm": "29e3e9e1752036993f179f6e102968fa243f5ef1a243d6797c63b360e5eb6548"
+  },
+  "limits": "Not a prospective external or patient-wise validation; one training seed."
+}

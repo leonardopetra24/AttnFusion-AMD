@@ -1,0 +1,6 @@
+# New replay dependencies, NOT a historical environment lock.
+# Install a compatible CUDA torch/torchvision wheel pair first for your platform.
+-r requirements.txt
+Pillow>=10,<13
+torch>=2.10,<3
+torchvision>=0.25,<1
