@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite the associated AttnFusion-AMD manuscript and this evaluation-code repository when used. Publication details will be added after journal acceptance."
+message: "Please cite the associated AttnFusion-AMD manuscript and this repository. Journal publication details should be added when assigned."
 type: software
-title: "AttnFusion-AMD: Locked notebooks and held-out evaluation reproduction (author-review draft)"
+title: "AttnFusion-AMD: Model implementation and evaluation reproducibility"
 authors:
   - family-names: Hartati
     given-names: Sri

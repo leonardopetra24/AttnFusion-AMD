@@ -22,6 +22,6 @@ to tune the recorded result; a separate exploratory analysis is retained.
 Only the locked evaluation stats were executed for this archive audit; GPU
 training was **not** rerun.
 
-## C3 derived additions
+## Derived reproduction utilities and documentation
 
-New utilities, manifests, tests, and documentation are explicitly separate from archived research artifacts. `metadata/C3_SHA256SUMS.txt` hashes added/updated release-draft files; `metadata/SHA256SUMS.txt` remains the original list.
+Additional utilities, derived manifests, tests, and documentation are separate from archived research artifacts. `metadata/C3_SHA256SUMS.txt` retains its original filename for compatibility and records checksums of the supplemental files, including the updated documentation. `metadata/SHA256SUMS.txt` remains unchanged.

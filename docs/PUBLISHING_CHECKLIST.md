@@ -1,20 +1,9 @@
-# Checklist before creating a PUBLIC GitHub Link-to-Code
+# Repository maintenance and release checks
 
-- [ ] Obtain author authorization for sharing all raw prediction tables,
-      historical image filenames, exact original manifest, and executable code.
-- [ ] Review the raw manifest for absolute Google Drive mount paths, image names,
-      identifiers and licensing/privacy risks. If redacted, update checksum
-      references, original-file provenance, and retest; do not claim changed
-      content retains the original digest.
-- [ ] Confirm rights to distribute derived AMDNet23 prediction data, code and
-      downloaded model architecture/weights references. Select an approved
-      license. **No open-source license has been assigned here.**
-- [ ] Run `python code/verify_checksums.py` and `python code/reproduce_all.py`.
-- [ ] Decide whether the editor expects a code link to include training plus
-      evaluation. Training notebooks are present but raw images/weights and
-      historical environment are not bundled.
-- [ ] Set up a GitHub repository; upload extracted folders/files (not ZIP only).
-- [ ] Enable the GitHub Actions verification and confirm PASS.
-- [ ] Test the actual public repository URL from a logged-out/incognito browser.
-- [ ] Update README with journal publication DOI if/when assigned.
-- [ ] Generate a Link-to-Code PDF from the **actual URL** for the OJS requirement.
+This checklist is intended for repository maintainers. It is not a record of completed authorization or remote verification.
+
+- Confirm rights-holder approval for sharing code, notebooks, original image identifiers and paths, manifests, and derived prediction data. Review historical notebook outputs and Git history for sensitive information. If redaction is necessary, document it and regenerate the relevant checksums without claiming the redacted material remains byte-identical to the original.
+- Establish licensing only with the approval of the appropriate rights holders. Dataset terms are separate.
+- Before a release, run `python code/verify_checksums.py`, `python code/verify_c3.py`, and `python code/reproduce_all.py`. Review the results in GitHub Actions and confirm public access while logged out.
+- Verify author metadata and numerical statements against the final manuscript. Update citation metadata when journal publication details become available.
+- Preserve historical evidence, record changes to supplemental files, and use a versioned release or commit when referencing the repository.

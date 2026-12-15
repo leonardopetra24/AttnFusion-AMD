@@ -1,6 +1,6 @@
-# Reproducibility scope and outstanding checks
+# Reproducibility scope and checkpoint provenance
 
-| Scope | C3 status |
+| Scope | Verification coverage |
 |---|---|
 | Frozen predictions to evaluation and statistics (6,279 prediction rows on 299 test images) | Executed; PASS |
 | Original master manifest and notebook/runner SHA-256 | Executed; PASS (44 archived checksums) |
@@ -11,9 +11,9 @@
 | New primary/secondary GPU launchers | Implemented; syntax and selected guards tested; not end-to-end GPU tested |
 | Historical checkpoint validation | Audit utility provided; historical files not available; synthetic fixture tests only |
 | Image-to-model inference and end-to-end training | Not executed |
-| Manuscript cross-audit, coauthor permissions, license and public GitHub | Pending |
+| Final manuscript cross-check | Not performed in the recorded technical verification |
 
-The C2 historical primary digest reconstruction matched the archived digest; C3 preserves those sources. The historical secondary digest remains unverified because three historical companion manifests and original lock are missing. New replays intentionally use separate roots, new operational provenance, and new secondary source identity. They are not evidence of reproduction of the original trained weights or reported accuracy.
+The reconstructed historical primary digest matched the archived digest; the original sources are preserved. The historical secondary digest remains unverified because three historical companion manifests and original lock are missing. New replays intentionally use separate roots, new operational provenance, and new secondary source identity. They are not evidence of reproduction of the original trained weights or reported accuracy.
 
 ## AttnFusion-AMD seed 42 historical checkpoint issue
 

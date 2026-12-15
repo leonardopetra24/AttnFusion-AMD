@@ -1,8 +1,8 @@
-# Architecture smoke test
+# Architecture verification
 
 Run `python code/verify_architectures.py` with the CPU architecture dependencies installed. It verifies the secondary notebook SHA-256, extracts the original model-definition cells, uses the unmodified primary runner and instantiates models one at a time, without pretrained downloads. The check compares trainable parameter counts and confirms a finite `(1,4)` output for a synthetic `1x3x224x224` tensor.
 
-| Model | Trainable parameters | C3 status |
+| Model | Trainable parameters | Recorded local check |
 |---|---:|---|
 | EfficientNet-B0 | 4,012,672 | PASS |
 | ConvNeXt-Tiny | 27,823,204 | PASS |

@@ -1,5 +1,4 @@
 {
-  "release_status": "LOCAL_AUTHOR_REVIEW_DRAFT_NOT_PUBLISHED",
   "manuscript_id": "11215",
   "manifest_sha256": "ef3bca3c4493bf02562c24addfa06a8888e193370edbdfa3eabb6e5b08600659",
   "manifest_rows": 1994,
@@ -18,12 +17,12 @@
   "trained_checkpoints_included": false,
   "training_rerun_performed": false,
   "coauthor_license_approval": "PENDING",
-  "public_github_url": null,
-  "c3_status": "LOCAL_IMPLEMENTED_AND_PARTIALLY_TESTED_NOT_PUBLIC",
   "derived_partition_manifests_included": true,
   "architecture_cpu_smoke_tests_passed": 11,
   "c3_local_unit_tests_passed": 8,
   "gpu_launchers_end_to_end_tested": false,
   "historical_seed42_checkpoint_issue": "UNRESOLVED_ORIGINAL_FILES_MISSING",
-  "manuscript_final_cross_audit": "PENDING"
+  "manuscript_final_cross_audit": "PENDING",
+  "documentation_revision": "2026-12-15",
+  "remote_publication_verification": "NOT_CHECKED_IN_THIS_LOCAL_REVISION"
 }

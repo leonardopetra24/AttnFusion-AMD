@@ -1,4 +1,4 @@
-# Training-code presence vs reproducibility
+# Original research notebooks and training code
 
 The uploaded Jupyter notebooks contain the model definitions, training loop,
 split verification, checkpoint loading and final-test calculations.
@@ -26,6 +26,6 @@ has not been established to be the byte-identical code from the earliest
 study-development notebooks. Neither reproducibility with a new GPU nor
 bitwise-identical weights is guaranteed.
 
-## C3 update
+## Executing new experiments
 
-Use the separate new wrappers in `C3_REPLAY_GUIDE.md` for a new run; preserve original notebook bytes. The three derived manifest files in `data/derived_manifests/` are not the historical companion manifests.
+Use the separate launchers described in [the training and evaluation guide](C3_REPLAY_GUIDE.md) for a new run; preserve original notebook bytes. The three derived manifest files in `data/derived_manifests/` are not the historical companion manifests.

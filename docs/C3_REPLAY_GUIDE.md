@@ -1,6 +1,6 @@
-# New isolated replay (C3)
+# Training and evaluation guide for new experiments
 
-**Not an audited full training replay.** The original three notebooks and runner remain unchanged, including their historical outputs. The new wrappers reuse the archived scientific protocol and adapt operational paths, lock handling, and test gates. Run in Colab/Linux with a CUDA GPU and sufficient storage; both primary and secondary should use the same Tesla T4 environment. Do not use the original notebook's unlocked test cells to launch a new experiment. Never load untrusted checkpoints.
+**Scope:** Full GPU training has not been independently tested. The original three notebooks and runner remain unchanged, including their historical outputs. The new wrappers reuse the archived scientific protocol and adapt operational paths, lock handling, and test gates. Run in Colab/Linux with a CUDA GPU and sufficient storage; both primary and secondary should use the same Tesla T4 environment. Do not use the original notebook's unlocked test cells to launch a new experiment. Never load untrusted checkpoints.
 
 First reproduce the archived evaluation (no dataset/GPU needed):
 
@@ -44,4 +44,4 @@ python -m unittest discover -s tests -p 'test_checkpoint_audit.py' -v
 python code/verify_architectures.py
 ```
 
-The filesystem tests use synthetic bytes (not retinal images). The sample-ID and pairing tests use metadata and temporary prediction fixtures, including an intentionally altered prediction solely to check that the new wrapper does not require the historical accuracy. No fixture results are included as research evidence. See `audit_logs/` for local execution output. GitHub Actions are configured for numerical and lightweight C3 tests; no remote workflow run has occurred yet.
+The filesystem tests use synthetic bytes (not retinal images). The sample-ID and pairing tests use metadata and temporary prediction fixtures, including an intentionally altered prediction solely to check that the new wrapper does not require the historical accuracy. No fixture results are included as research evidence. See `audit_logs/` for local execution output. GitHub Actions are configured for numerical and lightweight software tests. Consult the Actions tab for remote run outcomes.

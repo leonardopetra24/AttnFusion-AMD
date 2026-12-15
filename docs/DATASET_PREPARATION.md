@@ -1,6 +1,6 @@
-# Dataset preparation — new replay only (C3)
+# Dataset preparation for new experiments
 
-The original retinal images are not included. Obtain AMDNet23 v1 from its provider (Mendeley Data, DOI `10.17632/yj35kjgrv3.1`, https://data.mendeley.com/datasets/yj35kjgrv3/1). C2 recorded the dataset license as CC BY 4.0; provide attribution and verify redistribution permissions separately. The source manifest is the fixed cohort of 1,994 images. Do not regenerate a random split, infer why six images are absent from the nominal 2,000-image dataset, or repeat gamma/CLAHE preprocessing. The original relative paths must match the extracted archive (for example `train/amd/1064_right.jpg`). If the archive structure differs, inspect its actual structure rather than guessing from basenames.
+The original retinal images are not included. Obtain AMDNet23 v1 from its provider (Mendeley Data, DOI `10.17632/yj35kjgrv3.1`, https://data.mendeley.com/datasets/yj35kjgrv3/1). The recorded dataset license is CC BY 4.0; provide attribution and verify applicable terms separately. The source manifest is the fixed cohort of 1,994 images. Do not regenerate a random split, infer why six images are absent from the nominal 2,000-image dataset, or repeat gamma/CLAHE preprocessing. The original relative paths must match the extracted archive (for example `train/amd/1064_right.jpg`). If the archive structure differs, inspect its actual structure rather than guessing from basenames.
 
 From the repository root (example Linux/Colab shell; replace the paths):
 

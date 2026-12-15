@@ -1,33 +1,13 @@
-# Remaining scope limits / omitted historical artifacts
+# Availability of historical research artifacts
 
-The 2026-12 author uploads resolved **all three** previously missing artifact
-categories required to verify the recorded results:
+The repository includes the original three training/evaluation notebooks, the byte-exact master split manifest for 1,994 images, and the archived primary and secondary sample-level predictions. These resources support recalculation of the recorded evaluation metrics and statistical analyses.
 
-1. Primary training and final-test notebooks plus secondary training/final-test notebook: **INCLUDED** (`notebooks/`).
-2. Byte-exact original master split manifest for all 1,994 images: **INCLUDED** (`data/manifest/split_manifest_v1.csv`; raw SHA-256 locked).
-3. Six-model × 299 sample-level secondary predictions: **INCLUDED** (`data/secondary_original/secondary_predictions_1794.csv`).
+The following historical materials are not included:
 
-**Still NOT included / NOT validated:**
+- The 1,994 source retinal images (available separately through AMDNet23 v1, DOI `10.17632/yj35kjgrv3.1`) and the historical staged image directories.
+- Original partition-specific `train_manifest.csv`, `validation_manifest.csv`, and `test_manifest.csv` used by the secondary notebook. Derived counterparts are included for new experiments; their byte identity with the historical CSVs is not established.
+- The selected checkpoints for 15 primary and six secondary configurations, complete epoch histories, and original runtime/experiment-lock files. Recorded checkpoint hashes do not substitute for checkpoint files.
+- A complete historical GPU/CUDA/PyTorch environment lock; bitwise CUDA determinism was not enabled.
+- Independent patient/eye identity metadata or an external clinical cohort.
 
-- The underlying 1,994 retinal fundus images from the public AMDNet23 dataset
-  (source Mendeley DOI `10.17632/yj35kjgrv3.1`), and images exported into the
-  Scenario B split directory.
-- Original partition-specific `train_manifest.csv`, `validation_manifest.csv`,
-  `test_manifest.csv` required by the secondary notebook (can be derived for
-  convenience, but reconstructed byte strings cannot be presented as original).
-- Saved selected checkpoints for the 15 primary and six secondary training runs,
-  epoch logs and all historical runtime/experiment-lock files; original SHA-256
-  hashes in JSON are not a substitute for the actual checkpoint bytes.
-- Historical exact GPU/CUDA/PyTorch dependencies needed to reproduce the same
-  model training run; bitwise CUDA determinism was not enabled.
-- Independent patient/eye identity metadata or external clinical cohort.
-- Permission/authorization from all authors and approved software/data license.
-
-**Validated scope:** sample-level original primary + secondary predictions ->
-reported numbers, confusion counts, McNemar–Holm, bootstrap confidence intervals,
-plus original split manifest byte identity. The locked runner code is present,
-but a full image-to-checkpoint replay has **not** been run.
-
-## C3 update
-
-Derived companion manifests and a staging utility are now included; the originals remain missing. A CPU smoke test passed for all 11 architectures. New GPU launchers are included, but GPU training, historical weights, real image staging, and manuscript cross-audit remain unverified. See `REPRODUCIBILITY_SCOPE.md`.
+The original runner is available, and all 11 architectures were checked on CPU using synthetic inputs. The new dataset staging utilities were tested using synthetic filesystem fixtures; full image-based inference and GPU training were not executed. See [reproducibility scope](REPRODUCIBILITY_SCOPE.md) and [environment provenance](HISTORICAL_ENVIRONMENT.md).
