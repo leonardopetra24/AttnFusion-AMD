@@ -1,7 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite the associated AttnFusion-AMD manuscript and this repository. Journal publication details should be added when assigned."
+message: "If you use this repository, please cite the AttnFusion-AMD manuscript and acknowledge this reproducibility repository."
 type: software
-title: "AttnFusion-AMD: Model implementation and evaluation reproducibility"
+title: "AttnFusion-AMD: Reproducibility Code and Evaluation Artifacts"
+version: 1.0.3
+date-released: 2026-12-17
+license: MIT
 authors:
   - family-names: Hartati
     given-names: Sri
@@ -14,6 +17,13 @@ authors:
   - family-names: Karim
     given-names: Abdul
   - name: Afiahayati
-  - name: Supanji Supanji
+  - family-names: Supanji
+    given-names: Supanji
   - family-names: Tyas
     given-names: Dyah Aruming
+keywords:
+  - AttnFusion-AMD
+  - AMDNet23
+  - fundus image classification
+  - reproducibility
+  - cross-guided feature fusion

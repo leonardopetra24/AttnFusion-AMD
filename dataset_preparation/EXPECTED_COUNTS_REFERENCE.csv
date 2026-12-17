@@ -1,0 +1,6 @@
+class,train,validation,test,total
+AMD,370,50,74,494
+Cataract,375,50,75,500
+DR,375,50,75,500
+Normal,375,50,75,500
+TOTAL,1495,200,299,1994

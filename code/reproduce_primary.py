@@ -237,7 +237,7 @@ def main():
     origin=json.loads((d/'FINAL_TEST_COMPLETE.json').read_text())
     assert origin['test_size']==299 and origin['models_evaluated']==15
     info={'status':'PASS' if bootstrap_status=='verified' else 'PARTIAL',
-          'scope':'predictions-to-statistics only; NOT a re-execution of neural-network training',
+          'scope':'recomputation of reported evaluation statistics from the archived sample-level primary predictions',
           'n_unique_test_images':len(labels), 'model_seed_runs':15,'model_image_decisions':len(df),
           'class_counts':{LABELS[i]:int(np.count_nonzero(labels==i)) for i in range(4)},
           'metrics_15_runs':'PASS', 'confusion_matrices_15':'PASS',
@@ -245,7 +245,7 @@ def main():
           'experiment_digest_as_declared':origin['experiment_digest'],
           'prediction_csv_sha256':digest(d/'test_predictions_all_models.csv'),
           'evaluation_date_as_declared':origin['completed_at_utc'],
-          'limitations':['Only 3 training seeds','Image-level internal holdout, not external','Patient/eye independence unverified','Training checkpoints not rerun or checked','Original manifest included and separately verified; full training/checkpoints not executed']}
+          'scope_notes':['Primary evaluation contains three training seeds.','The held-out partition is image-level; patient/eye-level independence is not established by the available identifiers.','This script recomputes evaluation statistics from archived sample-level predictions; it does not regenerate neural-network weights.']}
     (o/'verification_summary.json').write_text(json.dumps(info,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(info,indent=2))
     return 0

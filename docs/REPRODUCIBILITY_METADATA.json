@@ -1,0 +1,65 @@
+{
+  "repository_version": "1.0.3",
+  "manuscript_id": "11215",
+  "manuscript_title": "AttnFusion-AMD: Bidirectional Cross-Guided ConvNeXt-EfficientNet Fusion for Multiclass Ocular Disease Classification From Fundus Images",
+  "canonical_manifest": {
+    "path": "data/manifest/split_manifest_v1.csv",
+    "rows": 1994,
+    "sha256": "ef3bca3c4493bf02562c24addfa06a8888e193370edbdfa3eabb6e5b08600659",
+    "seed": 11215,
+    "split_id": "attnfusion_holdout_11215_v1_seed11215"
+  },
+  "partition_manifest_rows": {
+    "train_manifest.csv": 1495,
+    "validation_manifest.csv": 200,
+    "test_manifest.csv": 299
+  },
+  "partition_manifest_sha256": {
+    "train_manifest.csv": "a5e5db492fb7c251b28e3e677187cc50d41d5f21ebb6364efac59e48a7ed3fc1",
+    "validation_manifest.csv": "baef70345ea7d1cb27c14a37f93dd14cef60e12973392b937fc824a6b96123cf",
+    "test_manifest.csv": "672177e0246f5f712ce765a89ec691671b986a9b1e133db345c3a571e931c0e9"
+  },
+  "primary_evaluation": {
+    "model_seed_runs": 15,
+    "prediction_rows": 4485,
+    "test_images": 299
+  },
+  "secondary_evaluation": {
+    "models": 6,
+    "seed": 42,
+    "prediction_rows": 1794,
+    "test_images": 299
+  },
+  "notebooks_original_sha256": {
+    "AMD23_Scenario_B_Unattended_15_Run_DIGEST_FIXED_ID11215.ipynb": "173c41d52440ab6fb3166d4a0df81b7ff73abc43069ac437ea35380a93de3033",
+    "AMD23_Scenario_B_Final_Test_Evaluation_DIGEST_FIXED_ID11215.ipynb": "fc23c51423d05ba29d9826c65ee728341a414584435574d3cebe64e365fc125e",
+    "AMD23_Scenario_B_Secondary_6_Models_Seed42_ID11215.ipynb": "4f9b4a4eb971839d7d73d29b9d18ebe2d8d92e1741a64d468484531575fc6779"
+  },
+  "primary_runner_verified_sha256": "1c76083ea01f5eddb8122f8bded9b07ab2b3a1cbbb6144460f8daa6b7479a6eb",
+  "splitter_source_sha256": "b983554433a7a441aca8aed9c444cab67c6d199326f85cfddb477d86aa6b2b55",
+  "splitter_notebook_sha256": "3c1e3500ee211465f1d2c29111700af400ef585f3c3bf66c451c7ef638e6a38a",
+  "splitter_guide_sha256": "c460b72914abb08d0c2438f12babc3745346c555e8f4efe68d2aa9bd17b70716",
+  "expected_counts_sha256": "6dde72ec18056db83c78ddc175178c9550d57e4e3243fa2bfea05d635c2bfb38",
+  "verification_scope": {
+    "manifest_and_partition_integrity": "verified",
+    "original_splitter_assignment_against_manifest_inventory": "verified; zero mismatches across 1,994 records",
+    "primary_prediction_to_statistics": "verified",
+    "secondary_prediction_to_statistics": "verified",
+    "raw_image_byte_validation": "requires the source dataset files",
+    "gpu_training_and_checkpoint_reproduction": "training workflows are provided in the notebooks; archived checkpoint binaries are distributed separately from this repository"
+  },
+  "verification_commands": [
+    "python code/verify_release_contents.py",
+    "python code/verify_checksums.py",
+    "python code/verify_manifest.py",
+    "python code/verify_notebooks.py",
+    "python code/verify_splitter.py",
+    "python code/verify_dataset_preparation.py",
+    "python code/reproduce_all.py"
+  ],
+  "manifest_preparation_script": "dataset_preparation/prepare_dataset_from_manifest.py",
+  "manifest_preparation_scope": "Copies source images according to the canonical manifest; does not generate or modify split assignments.",
+  "manifest_preparation_test": "code/verify_dataset_preparation.py",
+  "manifest_preparation_script_sha256": "04a986b8b18a973d648fb6d09aa93ab6b90b59139bc0bcc409206b96b7555b39",
+  "dataset_preparation_test_sha256": "459ccc66630814a8e91d2226b8eac04a3e47252d40352d25574e2f08c650289e"
+}

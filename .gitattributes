@@ -1,1 +1,2 @@
+# Preserve exact bytes of frozen research artifacts across Git checkouts.
 * -text

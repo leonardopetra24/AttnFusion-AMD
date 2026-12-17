@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "scope": "recomputation of reported evaluation statistics from the archived sample-level primary predictions",
+  "n_unique_test_images": 299,
+  "model_seed_runs": 15,
+  "model_image_decisions": 4485,
+  "class_counts": {
+    "AMD": 74,
+    "Cataract": 75,
+    "DR": 75,
+    "Normal": 75
+  },
+  "metrics_15_runs": "PASS",
+  "confusion_matrices_15": "PASS",
+  "summary_5_models": "PASS",
+  "exact_mcnemar_12": "PASS",
+  "bootstrap_8": "verified",
+  "experiment_digest_as_declared": "428dc3f6162ecd575d4ddd3419da6de3fe2b4acc48c314e9d884f3c9bc72ba01",
+  "prediction_csv_sha256": "5fa5615d60a366adfeaeade18a11e2a5ed25e1fb42b2eb34319e975ab855e225",
+  "evaluation_date_as_declared": "2026-11-10T02:45:09.942603+00:00",
+  "scope_notes": [
+    "Primary evaluation contains three training seeds.",
+    "The held-out partition is image-level; patient/eye-level independence is not established by the available identifiers.",
+    "This script recomputes evaluation statistics from archived sample-level predictions; it does not regenerate neural-network weights."
+  ]
+}

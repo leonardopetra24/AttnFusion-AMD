@@ -1,88 +1,121 @@
-# AttnFusion-AMD
+# AttnFusion-AMD — Reproducibility Repository
 
-**Bidirectional Cross-Guided ConvNeXt-EfficientNet Fusion for Multiclass Ocular Disease Classification From Fundus Images**
+**IEEE Latin America Transactions · Submission ID 11215 · Repository release 1.0.3**
 
-Sri Hartati, Leonardo Petra Refialy, Yasubumi Sakakibara, Anton Prabuwono, Abdul Karim, Afiahayati, Supanji Supanji, and Dyah Aruming Tyas
+This repository accompanies the manuscript **“AttnFusion-AMD: Bidirectional Cross-Guided ConvNeXt-EfficientNet Fusion for Multiclass Ocular Disease Classification From Fundus Images.”** It provides the original dataset-splitting source, locked image-level manifests, author-provided training and evaluation notebooks, sample-level predictions, and executable scripts that reproduce the reported evaluation statistics.
 
-*IEEE Latin America Transactions · Manuscript ID 11215*
+The authors have approved public release of the notebooks, source code, prediction tables, and split manifests included in this repository.
 
-## Overview
+## Reproducibility at a glance
 
-AttnFusion-AMD combines ConvNeXt-Tiny and EfficientNet-B0 through bidirectional cross-guided attention for four-class ocular disease classification from color fundus images. This repository accompanies the manuscript and provides the model implementations, original training and evaluation notebooks, fixed dataset partition, archived sample-level predictions, and statistical analysis code.
+| Research artifact | Included material | Verification |
+|---|---|---|
+| Fixed dataset partition | Canonical manifest for 1,994 images and three partition manifests | PASS; exact hashes and ordered subset relationships |
+| Original split-generation workflow | Original Python splitter and Google Colab notebook | PASS; deterministic assignments match all 1,994 records in the canonical manifest |
+| Primary evaluation | 5 model configurations × 3 seeds × 299 test images = 4,485 sample-level predictions | PASS; metrics, confusion matrices, paired McNemar tests with Holm correction, and bootstrap summaries recomputed |
+| Secondary evaluation | 6 models × seed 42 × 299 test images = 1,794 sample-level predictions | PASS; metrics, confusion matrices, paired comparisons, and 2,000-iteration paired bootstrap intervals recomputed |
+| Training and evaluation workflows | Primary training, primary final-test, and secondary six-model notebooks | Included; notebook/source consistency verified |
+| Integrity and automated checks | SHA-256 inventory, manifest checks, notebook checks, split-assignment checks, manifest-driven image-preparation test, and statistical reproduction scripts | PASS |
 
-The primary study compares AttnFusion-AMD with EfficientNet-B0, ConvNeXt-Tiny, static feature fusion, and independent CBAM (Convolutional Block Attention Module). An additional exploratory evaluation compares six models with AttnFusion-AMD at seed 42.
+The primary three-seed mean accuracy is **96.99 ± 0.67%**. The seed-42 AttnFusion-AMD result is **292/299 (97.66%)**. Primary paired comparisons do not establish superiority after Holm correction. Secondary comparisons are post hoc, exploratory, and single-seed.
 
-## Dataset
+## Quick start — verify the repository
 
-The study uses [AMDNet23 v1](https://data.mendeley.com/datasets/yj35kjgrv3/1), available from Mendeley Data (DOI: [10.17632/yj35kjgrv3.1](https://doi.org/10.17632/yj35kjgrv3.1)). The fixed class-stratified partition used in the study comprises 1,994 images:
-
-| Class | Training | Validation | Held-out test | Total |
-| --- | ---: | ---: | ---: | ---: |
-| AMD | 370 | 50 | 74 | 494 |
-| Cataract | 375 | 50 | 75 | 500 |
-| Diabetic retinopathy (DR) | 375 | 50 | 75 | 500 |
-| Normal | 375 | 50 | 75 | 500 |
-| **Total** | **1,495** | **200** | **299** | **1,994** |
-
-The original [split manifest](data/manifest/split_manifest_v1.csv) records the partition. Retinal images are obtained separately from the dataset provider and are not redistributed in this repository.
-
-## Experimental protocol and recorded results
-
-The primary evaluation comprises five models and three training seeds (42, 123, and 2026). The secondary evaluation comprises ResNet50, VGG16, ViT-B/16, EfficientNet-B6, EfficientNet-B7, and a protocol-matched CNN–LSTM, each evaluated at seed 42. Both evaluations use the same 299 test images.
-
-In the archived primary results, AttnFusion-AMD achieved a mean accuracy of **96.99% ± 0.67 percentage points** (mean ± sample standard deviation across three seeds) and a mean macro-F1 of **96.99%**. Its seed-42 accuracy was 292/299 (97.66%). None of the 12 primary exact McNemar comparisons reached statistical significance after Holm correction. The secondary comparisons are exploratory, post hoc, and limited to a single seed.
-
-The evaluation is an internal image-level holdout, not an external clinical validation or a verified patient/eye-disjoint split. The full dataset had previously been used during architectural development. These results should be interpreted within that scope.
-
-## Repository contents
-
-| Component | Location and purpose |
-| --- | --- |
-| Model implementations and training | [`training/`](training/) — primary model definitions, training runner, storage utilities, and launchers for new experiments |
-| Research notebooks | [`notebooks/`](notebooks/) — original primary training, primary final evaluation, and secondary training/evaluation notebooks |
-| Dataset partition | [`data/manifest/`](data/manifest/) — original 1,994-image manifest; [`data/derived_manifests/`](data/derived_manifests/) — partition-specific CSVs derived from the original |
-| Primary evaluation | [`data/primary_original/`](data/primary_original/) — 4,485 archived predictions, metrics, confusion matrices, and statistical comparisons |
-| Secondary evaluation | [`data/secondary_original/`](data/secondary_original/) — 1,794 archived predictions and corresponding evaluation/statistical outputs |
-| Reproduction scripts | [`code/`](code/) — metrics, confusion matrices, exact McNemar tests, Holm correction, paired bootstrap, and integrity checks |
-| Dataset preparation and utilities | [`tools/`](tools/) — fixed-partition staging, manifest derivation, and checkpoint audit |
-| Documentation | [`docs/`](docs/) — usage, environment, provenance, and reproducibility scope |
-| Verification resources | [`metadata/`](metadata/), [`tests/`](tests/), [`audit_logs/`](audit_logs/) — checksums, software tests, and archived local verification logs |
-
-## Installation and reproduction of archived evaluation results
-
-Download or clone this repository, open a terminal in its root directory, and use Python 3.10 or later with a compatible dependency set. Python 3.11 is configured for the automated workflow.
+Requires Python 3.10 or later. Install the statistical reproduction dependencies and run the complete verification sequence:
 
 ```bash
 python -m pip install -r requirements.txt
+python code/verify_release_contents.py
 python code/verify_checksums.py
-python code/verify_c3.py
+python code/verify_manifest.py
+python code/verify_notebooks.py
+python code/verify_splitter.py
+python code/verify_dataset_preparation.py
 python code/reproduce_all.py
 ```
 
-The scripts independently recalculate evaluation metrics and statistical comparisons from the archived predictions, verify the fixed split and matching test-image identities, and check all 21 confusion matrices. They include the 12 primary and six secondary exact McNemar comparisons with Holm correction, the primary hierarchical paired bootstrap (2,000 iterations), and secondary paired-image bootstrap intervals (2,000 iterations). Generated outputs are written to `reproduction_outputs/`.
+`reproduce_all.py` recomputes the primary and secondary evaluation statistics from the included sample-level predictions. The full sequence also verifies the frozen files, the four manifests, the original notebook/source relationships, deterministic split assignments, and the manifest-driven image-preparation utility using a synthetic file fixture.
 
-This workflow does not require fundus images, pretrained or trained weights, a GPU, or a Google Colab account. See [environment provenance](docs/HISTORICAL_ENVIRONMENT.md) for the locally tested dependency versions and [source provenance](docs/SOURCE_PROVENANCE.md) for artifact identities. Automated verification is configured in [GitHub Actions](.github/workflows/verify.yml); actual run outcomes are available in the repository's Actions tab.
+For a faster primary diagnostic that omits bootstrap recomputation:
 
-## Dataset preparation and model training
+```bash
+python code/reproduce_primary.py --skip-bootstrap
+```
 
-For a new image-based experiment, obtain AMDNet23 from its provider and follow the [dataset preparation guide](docs/DATASET_PREPARATION.md) to reconstruct the fixed partition without resampling or applying additional image enhancement.
+This diagnostic is not a substitute for the complete verification sequence.
 
-The original notebooks preserve the recorded Colab/Google Drive workflow. For a new run with separate output directories, see the [training and evaluation guide](docs/C3_REPLAY_GUIDE.md), [notebook guide](docs/TRAINING_NOTEBOOK_GUIDE.md), and [`requirements-training.txt`](requirements-training.txt). The derived partition manifests retain the original split membership but are not the original historical companion CSVs.
+## Dataset source and canonical split
 
-The optional [architecture verification](docs/ARCHITECTURE_VERIFICATION.md) uses CPU execution, randomly initialized weights, and synthetic inputs. It checks architecture construction and output dimensions, not trained-model accuracy.
+The fundus images are from **AMDNet23, version 1**, distributed through Mendeley Data: [AMDNet23 v1 — Mendeley Data](https://data.mendeley.com/datasets/yj35kjgrv3/1), DOI `10.17632/yj35kjgrv3.1`. The image files are obtained from the dataset provider and are not duplicated in this repository.
+
+The canonical image-level, class-stratified split uses seed `11215` and split ID `attnfusion_holdout_11215_v1_seed11215`:
+
+| Partition | Images |
+|---|---:|
+| Training | 1,495 |
+| Validation | 200 |
+| Internal held-out test | 299 |
+| **Total** | **1,994** |
+
+The class distribution is recorded in `data/manifest/split_manifest_v1.csv` and `dataset_preparation/EXPECTED_COUNTS_REFERENCE.csv`. The canonical manifest is the authoritative assignment record. Do not generate a different random split or alter its sample assignments.
+
+The original provider `train/` and `valid/` folders are source partitions, not the Scenario B experimental partitions. The original `diabetes/` source folder maps to the experimental class `DR`. The exported experiment directory is built using each manifest row's `split_relative_path`.
+
+### Original splitting artifacts
+
+`dataset_preparation/` contains the recovered original files:
+
+- `amd23_split_manifest.py` — original Python implementation and command-line entry point;
+- `AMD23_Skenario_B_Split_Manifest_ID11215.ipynb` — original Google Colab notebook;
+- `SPLIT_NOTEBOOK_GUIDE.md` — English guide distinguishing fixed-manifest preparation from optional historical split generation;
+- `prepare_dataset_from_manifest.py` — copies source images according to the locked manifest without generating or changing assignments;
+- `EXPECTED_COUNTS_REFERENCE.csv` — expected class-by-partition counts.
+
+`python code/verify_splitter.py` imports the original deterministic assignment function and verifies all 1,994 assignments against the source inventory recorded in the canonical manifest. It compares the split, seed, split ID, sample ID, and relative destination path. The historical manifest also preserves absolute Colab/Google Drive path fields; those fields are retained as part of the author-supplied canonical record. When the splitter is run on another machine, absolute path columns naturally reflect that machine's source and output directories, while the deterministic assignments and relative paths remain the comparison targets.
+
+To prepare the exported image-copy tree for a new training run, use `dataset_preparation/prepare_dataset_from_manifest.py`. This utility follows the canonical manifest and copies the four CSV files unchanged; it does not generate a new split. Read `dataset_preparation/SPLIT_NOTEBOOK_GUIDE.md` before preparing images. The archived `amd23_split_manifest.py` is retained to document the historical split-generation algorithm and should only be run intentionally in a separate scratch output directory.
+
+## Training and evaluation notebooks
+
+- `notebooks/AMD23_Scenario_B_Unattended_15_Run_DIGEST_FIXED_ID11215.ipynb` — primary five-configuration, three-seed training workflow;
+- `notebooks/AMD23_Scenario_B_Final_Test_Evaluation_DIGEST_FIXED_ID11215.ipynb` — primary held-out test evaluation workflow;
+- `notebooks/AMD23_Scenario_B_Secondary_6_Models_Seed42_ID11215.ipynb` — six-model, single-seed exploratory comparison.
+
+The notebooks are configured for the study's Google Colab/Google Drive directory layout. They use the fixed manifests and `split_images/` tree. The original notebooks are preserved as supplied; their historical paths can be edited for a local environment without changing the canonical manifest or split assignments. The secondary notebook includes its historical final-test gate; follow its operating instructions and do not rerun final-test cells merely to inspect the notebook.
+
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| `dataset_preparation/` | Archived split-generation source and notebook, English operating guide, fixed-manifest image-preparation utility, and expected counts |
+| `notebooks/` | Primary training, primary final-test, and secondary six-model notebooks |
+| `training/` | Extracted primary runner and verified safe-I/O module |
+| `code/` | Integrity checks, manifest checks, notebook checks, split verification, fixed-manifest preparation test, and statistical reproduction |
+| `data/manifest/` | Canonical master manifest and three partition manifests |
+| `data/primary_original/` | Original primary sample-level predictions and reported summaries |
+| `data/secondary_original/` | Original secondary sample-level predictions and reported summaries |
+| `reproduction_outputs/` | Recomputed metrics and statistical outputs |
+| `secondary/derived_reports/` | Paired audit outputs for secondary comparisons |
+| `metadata/SHA256SUMS.txt` | SHA-256 inventory of frozen source and research input files |
+| `docs/` | Dataset provenance, notebook compatibility, reproducibility scope, and verification report |
+| `.github/workflows/verify.yml` | Automated verification on GitHub Actions |
 
 ## Reproducibility scope
 
-The archived predictions support independent recalculation of the recorded numerical evaluation. The original notebooks and extracted training code are preserved for provenance. The original retinal images, trained checkpoints for the 21 model/seed configurations, original partition-specific companion manifests, and complete historical training environment are not bundled. End-to-end GPU retraining and inference using the historical checkpoints have not been independently verified. The new training launchers are provided for prospective use, not as evidence of a completed retraining experiment.
+This repository provides two directly executable forms of reproducibility:
 
-The [reproducibility scope and checkpoint provenance](docs/REPRODUCIBILITY_SCOPE.md) document the remaining limitations, including an unresolved historical checkpoint metadata discrepancy for AttnFusion-AMD at seed 42. The [historical artifacts guide](docs/MISSING_COMPONENTS.md) describes the unavailable materials.
+1. **Split and provenance verification:** the original splitter is preserved, and its deterministic assignments are checked against all 1,994 records in the canonical manifest.
+2. **Evaluation-statistics reproduction:** all reported primary and secondary evaluation statistics are recomputed from the included sample-level predictions.
 
-## Citation and attribution
+The original training notebooks are included to document and run the model-training workflows with AMDNet23 and a compatible compute environment. Raw fundus image files and trained checkpoint binaries are obtained separately; they are not duplicated in this repository. The included statistical reproduction does not regenerate neural-network weights from raw images.
 
-Please cite the associated AttnFusion-AMD manuscript and this repository when referring to the implementation or archived evaluation. Author metadata are available in [`CITATION.cff`](CITATION.cff). Journal publication details should be added when assigned.
+The partition is image-level. The available records do not establish patient/eye-disjoint separation, near-duplicate separation, or independent external-cohort validation. The 299-image test partition is an internal held-out image-level test.
 
-The retinal image dataset is provided separately by AMDNet23's contributor through Mendeley Data; please cite the dataset and follow its applicable terms.
+## Licensing and citation
 
-## License and data availability
+- Original code, notebooks, and scripts authored for this study: MIT License (`LICENSE`).
+- Author-created manifests, sample-level prediction tables, recomputed result tables, and documentation: Creative Commons Attribution 4.0 International (`LICENSE-DATA.md`).
+- AMDNet23 fundus images are distributed by their source provider and remain subject to the provider's terms and attribution requirements; the images are not relicensed or redistributed here.
+- Third-party packages and pretrained model components retain their respective licenses.
 
-No author-approved open-source license is assigned in this repository. See [rights and licensing](LICENSE_PENDING.md). Dataset licensing is separate from the rights applicable to the code and derived research artifacts.
+Please cite the associated AttnFusion-AMD manuscript and this repository when using the code or research artifacts. Citation metadata is provided in `CITATION.cff`.

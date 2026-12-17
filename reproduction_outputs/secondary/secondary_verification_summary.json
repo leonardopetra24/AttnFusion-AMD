@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scope": "recomputation of secondary single-seed metrics and statistics from archived sample-level predictions",
+  "models": 6,
+  "unique_images": 299,
+  "prediction_rows": 1794,
+  "seed": 42,
+  "confusion_matrices_verified": 6,
+  "paired_comparisons_verified": 6,
+  "exact_mcnemar_holm": "PASS",
+  "paired_bootstrap_iterations": 2000,
+  "bootstrap_intervals_accuracy_and_macro_f1": "PASS",
+  "class_distribution": {
+    "AMD": 74,
+    "Cataract": 75,
+    "DR": 75,
+    "Normal": 75
+  },
+  "probability_sum_max_error": 1.541499999868634e-07,
+  "scope_notes": [
+    "The six-model secondary comparison is post hoc, exploratory, and uses seed 42.",
+    "This script recomputes evaluation statistics from archived sample-level predictions; it does not regenerate neural-network weights.",
+    "The held-out partition is image-level; patient/eye-level independence is not established by the available identifiers."
+  ]
+}

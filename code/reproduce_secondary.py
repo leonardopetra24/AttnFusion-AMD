@@ -109,14 +109,14 @@ def main():
     out=root/'reproduction_outputs'/'secondary';out.mkdir(parents=True,exist_ok=True)
     pd.DataFrame(output_metrics).to_csv(out/'secondary_metrics_recomputed.csv',index=False,float_format='%.17g')
     pd.DataFrame(output_pairs).to_csv(out/'secondary_paired_tests_recomputed.csv',index=False,float_format='%.17g')
-    status={'status':'PASS','scope':'raw secondary predictions -> full single-seed metrics and statistics, NOT GPU retraining',
+    status={'status':'PASS','scope':'recomputation of secondary single-seed metrics and statistics from archived sample-level predictions',
         'models':len(SEQ),'unique_images':299,'prediction_rows':len(secondary),'seed':42,
         'confusion_matrices_verified':6,'paired_comparisons_verified':6,
         'exact_mcnemar_holm':'PASS','paired_bootstrap_iterations':2000,
         'bootstrap_intervals_accuracy_and_macro_f1':'PASS',
         'class_distribution':{LABELS[k]:v for k,v in expected_counts.items()},
         'probability_sum_max_error':max_p_error,
-        'limitations':['Exploratory post hoc single seed','No raw-fundus-to-checkpoint replay','Checkpoint hashes were reported but actual checkpoint bytes unavailable','Image-level internal holdout; patient/eye independence unverified']}
+        'scope_notes':['The six-model secondary comparison is post hoc, exploratory, and uses seed 42.','This script recomputes evaluation statistics from archived sample-level predictions; it does not regenerate neural-network weights.','The held-out partition is image-level; patient/eye-level independence is not established by the available identifiers.']}
     (out/'secondary_verification_summary.json').write_text(json.dumps(status,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(status,indent=2))
 

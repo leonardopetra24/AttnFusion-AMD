@@ -7,6 +7,16 @@ venv/
 .env.*
 .ipynb_checkpoints/
 .pytest_cache/
-reproduction_outputs/
 .DS_Store
 Thumbs.db
+
+# Source images and generated split exports are obtained from Mendeley Data;
+# do not commit them to this repository.
+AMDNet23*/
+**/split_images/
+data/raw/
+
+# Large training checkpoints are not part of this code/evaluation archive.
+*.pt
+*.pth
+*.ckpt
