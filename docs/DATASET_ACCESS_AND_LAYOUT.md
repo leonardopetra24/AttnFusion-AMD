@@ -93,7 +93,7 @@ The primary training and final-test notebooks consume the master manifest and ex
 
 See `NOTEBOOK_DATA_COMPATIBILITY.md` for notebook-specific requirements.
 
-## 7. Verification commands
+## 7. Reproduction and consistency commands
 
 ```bash
 python code/verify_checksums.py

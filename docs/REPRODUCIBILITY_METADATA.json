@@ -1,5 +1,5 @@
 {
-  "repository_version": "1.0.3",
+  "repository_version": "1.0.4",
   "manuscript_id": "11215",
   "manuscript_title": "AttnFusion-AMD: Bidirectional Cross-Guided ConvNeXt-EfficientNet Fusion for Multiclass Ocular Disease Classification From Fundus Images",
   "canonical_manifest": {
