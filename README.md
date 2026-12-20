@@ -6,6 +6,21 @@ This repository accompanies the manuscript **“AttnFusion-AMD: Bidirectional Cr
 
 The authors have approved public release of the notebooks, source code, prediction tables, and split manifests included in this repository.
 
+## Authors and affiliations
+
+The authors are listed in the same order as in the manuscript.
+
+| Author | Affiliation(s) |
+|---|---|
+| Sri Hartati (corresponding author) | Department of Computer Science and Electronics, Universitas Gadjah Mada, Yogyakarta, 55281, Indonesia |
+| Leonardo Petra Refialy | Department of Computer Science and Electronics, Universitas Gadjah Mada, Yogyakarta, 55281, Indonesia; Department of Informatics, Universitas Kristen Indonesia Maluku, Maluku, Indonesia |
+| Yasubumi Sakakibara | Department of Biosciences and Informatics, Kitasato University, Sagamihara, Japan |
+| Anton Prabuwono | Department of Computing, Universiti Teknologi PETRONAS, 32610 Seri Iskandar, Perak Darul Ridzuan, Malaysia |
+| Abdul Karim | Department of Computer and Information Science, Hallym University, Gangwon-do, South Korea |
+| Afiahayati | Department of Computer Science and Electronics, Universitas Gadjah Mada, Yogyakarta, 55281, Indonesia |
+| Supanji Supanji | Department of Ophthalmology, Universitas Gadjah Mada, Yogyakarta, 55281, Indonesia |
+| Dyah Aruming Tyas | Department of Computer Science and Electronics, Universitas Gadjah Mada, Yogyakarta, 55281, Indonesia |
+
 ## Research artifacts
 
 | Component | Contents |
